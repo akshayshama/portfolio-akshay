@@ -1,0 +1,29 @@
+name: Greeting Workflow
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Greeting Email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          from: GitHub Actions
+          to: akshayhonnappa04@gmail.com
+          subject: Good Morning! ☀️
+          body: |
+            Hello Akshay!
+            
+            Have a great day ahead! 👋
+            
+            This message was sent automatically by GitHub Actions.
+          convert_markdown: true
